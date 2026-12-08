@@ -5,10 +5,7 @@ Code for the paper *Minimum-fleet UAV relaying for ground convoys in hilly terra
 ## Contents
 
 - `src/`: the core pipeline (entry scripts below) and the internal modules they import. File names keep the experiment IDs used during development, because later stages import functions from earlier ones.
-- Trained networks are not included, to keep the repository small; train them with the commands in Section 3 (about one hour per seed on one GPU).
-- `data/pseudo_ds/`: pseudo-labels of the three-UAV training missions.
-- `docs/real_dem_tiles.csv`: centre and corner coordinates of the 70 real-terrain scenes.
-- `docs/scene_splits.md`: scene index ranges of every split.
+- Trained networks are not included, to keep the repository small;
 
 ## Requirements
 
@@ -37,7 +34,7 @@ All commands are run from the repository root; scripts read and write `data/` an
 |  | `src/make_real_pool.py` | Cuts real-terrain scenes from FABDEM tiles (set the tile folder in the script); see docs/real_dem_tiles.csv. |
 |  | `src/relay_dataset_v2.py` | Per-scene dataset files (windows, candidate lattice, single-step labels). |
 | 2 Labels | `src/e12_joint_labels.py` | Exact labels for missions with at most two UAVs (forward and backward recursion, Eqs. (9)-(10)); also gives the minimum fleet size. |
-|  | `src/e18_pseudo_labels.py` | Pseudo-labels for three-UAV training missions (provided in data/pseudo_ds; they came from an early planner version). |
+|  | `src/e18_pseudo_labels.py` | Pseudo-labels for three-UAV training missions. |
 | 3 Network | `src/v3_common.py` | Position value network (first U-Net stage of RadioUNet), input channels and label loading. |
 |  | `src/e23_train_rank2.py` | Trains the position value network with the listwise and top-rank losses (three seeds). |
 | 4 Planner | `src/gpu_los.py` | GPU line-of-sight engine and link table. |
@@ -80,7 +77,7 @@ python src/e12_joint_labels.py --scenes 1000-1999
 python src/e12_joint_labels.py --scenes 4000-5999
 ```
 
-The pseudo-labels of the 152 three-UAV training missions were produced once by an early planner version with `src/e18_pseudo_labels.py`; they are provided in `data/pseudo_ds/` so that training can be repeated exactly.
+The pseudo-labels of the 152 three-UAV training missions were produced once by an early planner version with `src/e18_pseudo_labels.py`.
 
 ### 3. Training
 
