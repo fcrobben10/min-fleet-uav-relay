@@ -1,0 +1,8 @@
+pillow==12.2.0
+matplotlib==3.10.9
+numpy==2.4.6
+psutil==7.2.2
+rasterio
+scipy==1.17.1
+torch==2.11.0
+pyyaml==6.0.3
